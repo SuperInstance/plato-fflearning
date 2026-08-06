@@ -107,10 +107,10 @@ class TestFleetState:
         """Fleet state correctly aggregates agent goodness."""
         ff = ForwardForwardLearner()
         ff.state["agent_1"] = 0.8
-        ff.state["agent_2"] = 0.4
+        ff.state["agent_2"] = 0.2  # Below 0.3 threshold for low_reliability
         fleet = ff.get_fleet_learning_state()
         assert fleet["total_agents"] == 2
-        assert fleet["fleet_goodness_avg"] == 0.6
+        assert abs(fleet["fleet_goodness_avg"] - 0.5) < 0.001
         assert fleet["high_reliability_agents"] == 1
         assert fleet["low_reliability_agents"] == 1
 
