@@ -5,7 +5,8 @@ build-backend = "setuptools.build_meta"
 [project]
 license = "MIT"
 name = "plato-fflearning"
-version = "0.1.0"
+version = "0.1.1"
+readme = "README.md"
 description = "Forward-Forward learning for PLATO — replacing backprop with positive/negative passes"
 requires-python = ">=3.10"
 dependencies = ["requests>=2.28"]
@@ -15,3 +16,9 @@ dev = ["pytest>=7.0"]
 
 [tool.setuptools.packages.find]
 where = ["."]
+include = ["plato_fflearning*"]
+
+[project.urls]
+Homepage = "https://github.com/SuperInstance/plato-fflearning"
+Repository = "https://github.com/SuperInstance/plato-fflearning"
+Issues = "https://github.com/SuperInstance/plato-fflearning/issues"
